@@ -1,55 +1,66 @@
 import NavIcon from "./NavIcon";
 
 const navigationItems = [
-  { id: "create", label: "Create Post" },
   { id: "feed", label: "Feed" },
+  { id: "create", label: "Create Post" },
 ];
 
 export default function Sidebar({ activePage, onPageChange }) {
   return (
-    <aside className="flex min-h-screen w-full flex-col border-b border-slate-200 bg-white px-5 py-5 sm:px-7 lg:fixed lg:inset-y-0 lg:w-64 lg:border-r lg:border-b-0 lg:px-6 lg:py-7">
+    <aside className="flex w-full flex-col border-b border-slate-200 bg-white px-4 py-3 sm:px-6 lg:fixed lg:inset-y-0 lg:z-30 lg:w-64 lg:border-b-0 lg:border-r lg:px-6 lg:py-7">
       <a
-        className="flex items-center gap-3"
+        className="flex items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700"
         href="#"
-        onClick={(event) => event.preventDefault()}
+        aria-label="Postly home"
+        onClick={(event) => {
+          event.preventDefault();
+          onPageChange("feed");
+        }}
       >
-        <span className="flex size-10 items-center justify-center rounded-xl bg-violet-700 text-lg font-bold text-white">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-violet-700 text-lg font-bold text-white lg:size-10">
           P
         </span>
         <span className="text-lg font-semibold tracking-tight text-slate-950">
-          Postify
+          Postly
         </span>
       </a>
 
-      <p className="mb-3 mt-8 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+      <p className="mb-2 mt-5 hidden px-3 text-xs font-semibold uppercase tracking-wider text-slate-400 lg:block">
         Menu
       </p>
-      <nav aria-label="Main navigation" className="flex gap-2 lg:flex-col">
-        {navigationItems.map((item) => (
-          <button
-            aria-current={activePage === item.id ? "page" : undefined}
-            className={`flex flex-1 items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition lg:flex-none ${
-              activePage === item.id
-                ? "bg-violet-50 text-violet-800"
-                : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
-            }`}
-            key={item.id}
-            onClick={() => onPageChange(item.id)}
-            type="button"
-          >
-            <NavIcon type={item.id} />
-            {item.label}
-          </button>
-        ))}
+      <nav
+        aria-label="Main navigation"
+        className="mt-3 flex gap-2 lg:mt-0 lg:flex-col lg:gap-1"
+      >
+        {navigationItems.map((item) => {
+          const isActive = activePage === item.id;
+
+          return (
+            <button
+              key={item.id}
+              type="button"
+              aria-current={isActive ? "page" : undefined}
+              onClick={() => onPageChange(item.id)}
+              className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 lg:flex-none lg:justify-start lg:gap-3 ${
+                isActive
+                  ? "bg-violet-50 text-violet-800"
+                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
+              }`}
+            >
+              <NavIcon type={item.id} />
+              <span className="whitespace-nowrap">{item.label}</span>
+            </button>
+          );
+        })}
       </nav>
 
-      <div className="mt-8 flex flex-row items-center justify-start rounded-2xl bg-slate-50 p-4 lg:mt-auto">
-        <div className="flex size-10 items-center justify-center rounded-full bg-amber-100 text-sm font-semibold text-amber-800">
+      <div className="mt-auto hidden items-center gap-3 rounded-2xl bg-slate-50 p-4 lg:flex">
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-amber-100 text-sm font-semibold text-amber-800">
           U
         </div>
-        <div className="flex flex-col justify-start p-2">
-          <p className="text-sm font-semibold text-slate-900">Usman</p>
-          <p className="text-xs text-slate-500">Welcome back</p>
+        <div className="min-w-0">
+          <p className="truncate text-sm font-semibold text-slate-900">Usman</p>
+          <p className="truncate text-xs text-slate-500">Welcome back</p>
         </div>
       </div>
     </aside>
