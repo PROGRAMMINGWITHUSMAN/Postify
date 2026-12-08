@@ -30,7 +30,7 @@ export default function CreatePost({ onViewFeed }) {
   const createPost = useMutation({
     mutationFn: async (formData) => {
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/post-create`,
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/post-create`,
         formData,
       );
       return response.data;

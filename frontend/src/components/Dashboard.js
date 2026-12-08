@@ -66,7 +66,7 @@ export default function Dashboard() {
     queryKey: ["posts"],
     queryFn: async () => {
       const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/posts`,
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/posts`,
       );
       return response.data;
     },
